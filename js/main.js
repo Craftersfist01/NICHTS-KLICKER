@@ -286,7 +286,10 @@ $('wipe').onclick=()=>{if(confirm('Wirklich alles vergessen?')){localStorage.rem
  function updateBossPosition(session=bossSession){
   if(!session||session.phase!=='walking'||!session.element||!session.element.isConnected)return;
   const progress=bossProgress(session);
-  const x=-90+(Math.max(innerWidth,320)+180)*progress;
+  const width=Math.max(innerWidth,320);
+  const x=session.fromRight
+   ?width+90-(width+180)*progress
+   :-90+(width+180)*progress;
   const el=session.element;
   el.style.left=x.toFixed(1)+'px';
   el.style.transform='scaleX(1)';
@@ -298,6 +301,9 @@ $('wipe').onclick=()=>{if(confirm('Wirklich alles vergessen?')){localStorage.rem
   if(fired)return;
   if(isBoss&&(bossSession||bossVisible||document.querySelector('.walker.boss')))return;
   const {element:el,notice:bossNotice}=createWalkerElement(isBoss,BOSS_DURATION);
+  const fromRight=Math.random()<0.5;
+  if(fromRight)el.classList.add('walkFromRight');
+  else el.style.left='-90px';
   if(isBoss){
    // Der Boss wird nicht mehr von CSS bewegt. JavaScript steuert Bewegung
    // und Kontrollzustand mit derselben Fortschrittsvariable.
@@ -316,6 +322,7 @@ $('wipe').onclick=()=>{if(confirm('Wirklich alles vergessen?')){localStorage.rem
     lastTickAt:Date.now(),
     elapsedMs:0,
     unprotectedMs:0,
+    fromRight,
     warningIssued:false,
     warningThresholdPassed:false,
     notice:bossNotice,
