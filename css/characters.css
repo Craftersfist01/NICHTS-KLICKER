@@ -6,6 +6,8 @@ html,body{touch-action:pan-x pan-y;overscroll-behavior:none}
 button,.shopitem,.roomitem,#nothing,#count{touch-action:manipulation;-webkit-user-select:none;user-select:none}
 body{ -webkit-touch-callout:none }
 .walker{position:fixed;z-index:30;bottom:7px;left:-90px;width:58px;height:76px;pointer-events:none;image-rendering:pixelated;animation:walkAcross var(--walktime,13s) linear forwards}
+.walker.walkFromRight{animation-name:walkAcrossReverse}
+.walker.walkFromRight .pxsprite{transform:scaleX(-1)}
 
 /* Pixel-Sprites: 29x38 Pixel, doppelt skaliert auf 58x76 CSS-Pixel. */
 .walker .spin{position:absolute;inset:0;width:58px;height:76px;transform-origin:50% 50%}
