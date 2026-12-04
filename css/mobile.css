@@ -1,0 +1,7 @@
+@media(max-width:950px){main{grid-template-columns:1fr 1fr}.right{grid-column:1/-1}}
+@media(max-width:620px){main{grid-template-columns:1fr}.right{grid-column:auto}.room{height:340px}.topstats{justify-content:flex-end}.logo{font-size:25px}}
+@media(max-width:520px){
+ #cheatToggleButton{right:154px;bottom:17px;padding:10px 8px;font-size:11px}
+ #workButton{right:10px;bottom:17px}
+ #cheatPanel{right:8px;bottom:68px}
+}
