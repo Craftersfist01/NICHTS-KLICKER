@@ -1,0 +1,1 @@
+export function renderDebugHud(element,{bossSession,workBusy,chaosActive,warnings,yellowColleague}){element.textContent='DEBUG | boss='+(bossSession?bossSession.phase+' '+Math.round(bossSession.elapsedMs/16)+'%':'none')+' | work='+workBusy+' | chaos='+chaosActive+' | warnings='+warnings+' | gold='+(!!yellowColleague)}

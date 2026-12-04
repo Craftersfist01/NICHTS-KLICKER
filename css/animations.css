@@ -1,0 +1,34 @@
+@keyframes wobble{0%,100%{border-radius:48% 52% 43% 57%;transform:rotate(-2deg)}50%{border-radius:60% 40% 56% 44%;transform:rotate(3deg) scale(1.035)}}
+@keyframes floaty{0%,100%{margin-top:0}50%{margin-top:-5px}}
+@keyframes floatup{to{transform:translateY(-90px) rotate(25deg);opacity:0}}
+@keyframes glitchJitter{0%,91%,100%{transform:none;clip-path:none}92%{transform:translate(3px,-2px) skew(8deg);clip-path:inset(20% 0 45% 0)}94%{transform:translate(-2px,1px);clip-path:inset(65% 0 8% 0)}96%{transform:none;clip-path:inset(0 0 0 0)}}
+@keyframes wrongplace{0%,85%,100%{transform:translate(0,0)}87%{transform:translate(5px,-4px)}90%{transform:translate(-3px,3px) scale(1.1)}}
+@keyframes toastIn{from{transform:translate(-50%,-30px) rotate(8deg);opacity:0}to{transform:translate(-50%,0) rotate(-2deg);opacity:1}}
+@keyframes pxwalk{to{background-position:-232px 0}}
+@keyframes noticeBlink{50%{background:#ff3535;color:#fff}}
+@keyframes employeeChaosPath{
+ 0%{transform:translate3d(var(--cx0),var(--cy0),0)}
+ 25%{transform:translate3d(var(--cx1),var(--cy1),0)}
+ 50%{transform:translate3d(var(--cx2),var(--cy2),0)}
+ 75%{transform:translate3d(var(--cx3),var(--cy3),0)}
+ 100%{transform:translate3d(var(--cx0),var(--cy0),0)}
+}
+@keyframes employeeChaosSpin{to{transform:rotate(1440deg)}}
+@keyframes bossParabola{
+ 0%{transform:translate3d(0,112vh,0)}
+ 25%{transform:translate3d(calc(var(--bossDx)*.58),35vh,0)}
+ 50%{transform:translate3d(var(--bossDx),-12vh,0)}
+ 75%{transform:translate3d(calc(var(--bossDx)*.58),35vh,0)}
+ 100%{transform:translate3d(0,112vh,0)}
+}
+@keyframes bossSpin{to{transform:rotate(2160deg)}}
+@keyframes goldShimmer{from{filter:drop-shadow(0 0 2px #e6b422)}to{filter:drop-shadow(0 0 8px #fff0a0) drop-shadow(0 0 13px #dca900)}}
+@keyframes goldGlint{from{transform:translateX(-22px);opacity:.2}50%{opacity:.9}to{transform:translateX(22px);opacity:.2}}
+@keyframes goldWalk{
+  0%{transform:translate3d(var(--goldX0),var(--goldY0),0) scaleX(var(--goldFlip))}
+  100%{transform:translate3d(var(--goldX1),var(--goldY1),0) scaleX(var(--goldFlip))}
+}
+@keyframes chaosBackground{0%{filter:hue-rotate(0deg) contrast(1.3)}50%{filter:hue-rotate(180deg) contrast(1.8)}100%{filter:hue-rotate(360deg) contrast(1.3)}}
+@keyframes chaosJitter{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(2px,-2px) rotate(.2deg)}50%{transform:translate(-2px,2px) rotate(-.2deg)}75%{transform:translate(1px,1px)}}
+@keyframes walkAcross{from{left:-90px}to{left:calc(100vw + 90px)}}
+@keyframes legs{0%{transform:skewY(15deg)}100%{transform:skewY(-15deg)}}

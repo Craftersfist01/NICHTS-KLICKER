@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>NICHTS KLICKER™ – Raum der Dinge</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./css/main.css">
+<link rel="stylesheet" href="./css/office.css">
+<link rel="stylesheet" href="./css/characters.css">
+<link rel="stylesheet" href="./css/animations.css">
+<link rel="stylesheet" href="./css/mobile.css">
+</head>
+<body>
+<header><div class="logo" id="logoGlitch">NICHTS KLICKER™<small>ULTIMATE PRODUCTIVITY SIMULATOR // build 3.16</small></div><div class="topstats"><div class="stat">LEVEL <b id="level">1</b></div><div class="stat">RANG <b id="rank">Unbeschäftigt</b></div><div class="stat">NICHTS <b id="currency">0</b></div><div class="stat">VERWARNUNGEN <b id="warningCount">0/3</b></div><button id="pauseButton" type="button">Ⅱ PAUSE</button></div></header>
+<main>
+<section class="panel">
+<h2>DEIN NICHTS-KERN</h2><div class="center">
+<div class="sub">Du hast heute bereits <b id="today">0</b> Mal nichts gemacht. Weiter so. Oder nicht.</div>
+<div class="bigcount" id="count">0</div><div style="font-size:12px">NICHTS-PUNKTE GESAMT</div>
+<button id="nothing" aria-label="Nichts machen">NICHTS</button>
+<button class="action" id="doNothing">AUF NICHTS DRÜCKEN</button>
+<div class="progress"><i id="xpbar"></i></div><div style="font-size:12px">SKILL-FORTSCHRITT: <b id="xptext">0 / 10</b></div>
+<p><span class="badge" id="skill">Skill: Leere Hände I</span></p></div>
+<div class="metric"><span>Klickkraft</span><b id="power">1</b></div><div class="metric"><span>Nichts / Sek.</span><b id="persec">0</b></div><div class="metric"><span>Schlechtigkeitsbonus</span><b id="badbonus">1,0×</b></div>
+<div class="sub">Geheimer Hinweis: Das Spiel belohnt keine perfekte Leistung. Ein bisschen Unvermögen ist eine wertvolle Ressource.</div>
+<h3 style="font-size:15px">ERFOLGE</h3><div id="achievements"></div>
+</section>
+<section class="panel">
+<h2>DEIN ZIMMER DES NICHTS</h2>
+<div class="room" id="room"><div class="roomlabel">IMMOBILIE: KELLER (UNTER WERT)</div><div class="fakeerror" id="roomError" style="left:3px;top:48%">404: WAND FEHLT</div><div class="lockedroom" id="mystery" title="Nicht anfassen">▧</div></div>
+<div class="roomhint" id="roomhint">Dein Zimmer ist leer. Ein Zustand, den du hoffentlich lange beibehältst. Kaufe Dinge, um sie hier herumliegen zu sehen. Wenn etwas kaputt aussieht: vielleicht ist es das nicht.</div>
+<h2 style="margin-top:17px">MARKT FÜR SINNLOSE INVESTITIONEN</h2>
+<div class="tabs"><button data-tab="all">Alles</button><button data-tab="ugly">Hässlich</button><button data-tab="useless">Nutzlos</button><button data-tab="auto">Automatisch</button></div>
+<div id="shop"></div>
+</section>
+<section class="panel right">
+<h2>ABSOLUT WICHTIGE DATEN</h2>
+<div class="metric"><span>Aktuelle Sitzung</span><b id="session">00:00</b></div><div class="metric"><span>Gedankliche Auslastung</span><b id="brain">Niedrig</b></div><div class="metric"><span>ROI (gefühlt)</span><b id="roi">-900%</b></div>
+<h3 style="font-size:15px;margin-bottom:2px">Produktivitätsgraph™</h3><canvas id="chart1" width="420" height="118"></canvas>
+<div class="sub">Je weniger du tust, desto produktiver wirst du. Das ist wissenschaftlich nicht geprüft.</div>
+<h3 style="font-size:15px;margin-bottom:2px">Nichts-Aktivität im Zeitverlauf</h3><canvas id="chart2" width="420" height="118"></canvas>
+<h3 style="font-size:15px;margin-bottom:2px">Arbeitszeitbetrug™ – Live-Index</h3>
+<div class="metric"><span>Offiziell nichts gearbeitet</span><b id="fraudTime">00:00</b></div>
+<div class="metric"><span>Betrugsquote</span><b id="fraudRate">0%</b></div>
+<canvas id="chart3" width="420" height="118"></canvas>
+<div class="sub">Jeder Klick treibt den Betrugsindex nach oben. Excel öffnen senkt ihn wieder. Die Personalabteilung nennt das „auffällige Datenkorrektur“.</div>
+<h3 style="font-size:15px;margin-bottom:2px">Systemmeldungen</h3><div id="log">[BOOT] Sinn wird initialisiert ... fehlgeschlagen.<br>[OK] Sinnlosigkeit geladen.</div>
+<div style="display:flex;gap:5px;margin-top:8px;flex-wrap:wrap"><button class="tiny" id="prestige">RESET FÜR PRESTIGE</button><button class="tiny" id="sound">TON: AN</button><button class="tiny" id="wipe">Alles vergessen</button></div>
+</section>
+</main>
+<div id="chaosBanner">⚠️ PAUSENRAUM-CHAOS: DER CHEF HAT KEINE WEISUNGSGEWALT ⚠️</div>
+<div id="pauseCurtain"><div>SPIEL PAUSIERT<br><small style="font-size:14px">Dein Schreibtisch wartet. Das echte Leben leider auch.</small></div></div>
+
+<div id="cheatBanner">⚠ CHEAT MODE AKTIV ⚠</div>
+<div id="devCodeModal" aria-hidden="true">
+ <div class="devCodeCard">
+  <h2>ENTWICKLERZUGANG</h2>
+  <div style="font-size:12px">Vierstelligen Zugangscode eingeben</div>
+  <input id="devCodeInput" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" autocomplete="off" placeholder="••••">
+  <div class="devCodeActions">
+   <button id="devCodeSubmit" type="button">ENTSPERREN</button>
+   <button id="devCodeCancel" type="button">ABBRECHEN</button>
+  </div>
+  <div id="devCodeMessage"></div>
+ </div>
+</div>
+<button id="cheatToggleButton" type="button">⚠ CHEATS AUS</button>
+<div id="cheatPanel" aria-label="Cheat-Konsole">
+ <h2>⚠ ENTWICKLER-KONSOLE</h2>
+ <div style="font-size:11px;color:#bbb">Lokale Spielmanipulation. Änderungen am Spielstand werden gespeichert.</div>
+ <h3>Währung & Fortschritt</h3>
+ <div class="cheatRow">
+  <input id="cheatMoneyAmount" type="number" min="1" value="10000" aria-label="Betrag">
+  <button id="cheatAddMoney" type="button">+ NICHTS</button>
+ </div>
+ <div class="cheatGrid">
+  <button id="cheatAddXP" type="button">+500 XP</button>
+  <button id="cheatAddLevel" type="button">+1 LEVEL</button>
+ </div>
+ <h3>Ereignisse auslösen</h3>
+ <div class="cheatRow">
+  <select id="cheatEventSelect" aria-label="Ereignis auswählen"></select>
+  <button id="cheatTriggerEvent" type="button">AUSLÖSEN</button>
+ </div>
+ <div class="cheatGrid">
+  <button id="cheatChaos" type="button">CHAOS STARTEN</button>
+  <button id="cheatBug" type="button">FAKE-BUG</button>
+ </div>
+ <h3>Entities spawnen</h3>
+ <div class="cheatGrid">
+  <button id="cheatSpawnBoss" type="button">CHEF</button>
+  <button id="cheatSpawnWorker" type="button">MITARBEITER</button>
+  <button id="cheatSpawnGold" type="button">GOLDENER</button>
+  <button id="cheatClearEntities" type="button">FIGUREN ENTFERNEN</button>
+ </div>
+ <h3>Schalter</h3>
+ <div class="cheatGrid">
+  <button id="cheatGodMode" type="button">UNVERWUNDBAR: AUS</button>
+  <button id="cheatAutoMoney" type="button">AUTO-GELD: AUS</button>
+  <button id="cheatNoBoss" type="button">CHEF-SPAWN: AN</button>
+  <button id="cheatClose" type="button">KONSOLE SCHLIESSEN</button>
+ </div>
+ <div style="font-size:10px;color:#aaa;margin-top:9px">Hinweis: „CHEATS AUS“ deaktiviert die Cheat-Optik und schließt die Konsole. Der Entwicklermodus endet beim Neuladen; der normale Spielstand bleibt erhalten.</div>
+</div>
+<div id="debugHud"></div>
+
+
+<footer id="buildFooter">
+ <span>NICHTS KLICKER™</span>
+ <button id="buildTrigger" type="button" title="Entwicklerzugang">BUILD 3.16</button>
+ <span>© Abteilung für sinnlose Produktivität</span>
+</footer>
+
+<button id="workButton" type="button">💻 ARBEITEN</button>
+<div id="laptopOverlay" aria-hidden="true">
+ <div class="laptop">
+  <div class="laptopTop"><span>▣ Microsoft Excel – Quartalsauswertung_final_FINAL2.xlsx</span><span>− □ ×</span></div>
+  <div style="background:#217346;color:white;padding:7px 10px;font:12px Arial">Datei　Start　Einfügen　Seitenlayout　Formeln　Daten　Überprüfen　Ansicht</div>
+  <div style="background:#eee;padding:5px;font:11px Arial">fx　=SUMME(B2:B8)</div>
+  <div class="excel" id="excelGrid"></div>
+  <div class="laptopFoot"><span id="workStatus">Arbeitsmodus wird simuliert …</span><span>Noch <b id="workTimer">5</b> Sekunden</span></div>
+ </div>
+</div>
+<div id="firedOverlay" aria-hidden="true">
+ <div class="firedCard">
+  <h1>DU WURDEST ENTLASSEN.</h1>
+  <p><b>PERSONALABTEILUNG · SOFORTIGE KÜNDIGUNG</b></p>
+  <p>Der Chef hat festgestellt, dass du während der Arbeitszeit nicht gearbeitet hast.</p>
+  <p>Die Begründung „Ich habe nur kurz nichts gemacht“ wurde nicht akzeptiert.</p>
+  <p>Dein Zugang wurde gesperrt. Dein Schreibtisch wird bereits neu vergeben.</p>
+  <button id="newJobButton" type="button">NEUEN JOB SUCHEN</button>
+ </div>
+</div>
+<footer>NICHTS KLICKER™ • Deine Zeit ist hier nicht gut aufgehoben • Alle Zahlen sind erfunden, auch die seriösen.</footer>
+<script type="module" src="./js/main.js"></script>
+</body></html>
