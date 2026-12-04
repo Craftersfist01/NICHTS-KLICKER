@@ -6,6 +6,8 @@ Ein absichtlich sinnloser Büro-Klicker mit Retro-Optik, absurden Ereignissen un
 
 Das Spiel wird ohne Build-Schritt über GitHub Pages veröffentlicht. `index.html` lädt native JavaScript-Module und relative CSS-Pfade, damit es auch unter einem GitHub-Pages-Projektpfad funktioniert.
 
+Die Seite kann über ihr Web-App-Manifest mit dem Namen „Nichts Klicker“ zum Home-Bildschirm hinzugefügt werden. Das App-Icon liegt unter `icon/`; der Startpfad zeigt auf die GitHub-Pages-Hauptseite.
+
 ## Wiederhergestellte Version
 
 Die aktuelle `main`-Historie bezeichnet den letzten Commit als Version 3.20, dieser Commit enthält jedoch eine leere `index.html` und keine Änderungen am Spielcode. Die vorherige Version 3.19 (`ae1cd24`) enthält die vollständige Standalone-Version; sie ist deshalb die Basis dieses Refactorings.
